@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Playtime co. website</title>
+<style>
+    body {
+        background: #111;
+        color: #eee;
+        font-family: "Courier New", monospace;
+        padding: 40px;
+    }
+    .carta {
+        width: 600px;
+        max-width: 90%;
+        margin: auto;
+        background: #1a1a1a;
+        border: 2px solid #444;
+        padding: 30px;
+        line-height: 1.6;
+        font-size: 20px;
+        white-space: pre-wrap;
+    }
+    select {
+        background: #222;
+        color: #eee;
+        border: 1px solid #555;
+        padding: 5px 10px;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+</style>
+</head>
+<body>
+
+<select id="lang">
+    <option value="en">English</option>
+    <option value="pt">Português (BR)</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+</select>
+
+<div class="carta" id="text"></div>
+
+<script>
+    const textos = {
+        en: "Hey, you, this thing froze, that demon... He's creating a massacre, please help me.",
+        pt: "Ei, você, isso aqui travou, aquele demônio... Ele está causando um massacre, por favor, me ajuda.",
+        es: "Oye, tú, esto se congeló, ese demonio... Está creando una masacre, por favor, ayúdame.",
+        fr: "Hé, toi, ce truc a gelé, ce démon... Il crée un massacre, s'il te plaît, aide-moi."
+    };
+
+    const caixa = document.getElementById("text");
+    const seletor = document.getElementById("lang");
+
+    function atualizar() {
+        caixa.textContent = textos[seletor.value];
+    }
+
+    selecionarIdioma = seletor.addEventListener("change", atualizar);
+    atualizar();
+</script>
+
+</body>
+</html>
